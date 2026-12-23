@@ -427,6 +427,11 @@ public class NavbarButtonsViewController implements TaskbarControllers.LoggableT
         if (alwaysShowButtons) {
             initButtons(mNavButtonContainer, mEndContextualContainer,
                     mControllers.navButtonController);
+            if (isThreeButtonNav && mContext.isUserSetupComplete()) {
+                bindArtwork(mBackButton, 0);
+                bindArtwork(mHomeButton, 1);
+                bindArtwork(mRecentsButton, 2);
+            }
             updateButtonLayoutSpacing();
             updateStateForFlag(FLAG_SMALL_SCREEN, isPhoneMode);
 
@@ -478,6 +483,12 @@ public class NavbarButtonsViewController implements TaskbarControllers.LoggableT
                     (v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
                             onLayoutsUpdated()
             );
+        }
+    }
+
+    private static void bindArtwork(ImageView button, int slot) {
+        if (button instanceof com.android.internal.policy.RrNavButton art) {
+            art.setArtworkSlot(slot, false);
         }
     }
 
@@ -668,6 +679,9 @@ public class NavbarButtonsViewController implements TaskbarControllers.LoggableT
         updateStateForFlag(FLAG_IME_SWITCHER_BUTTON_VISIBLE, isImeSwitcherButtonVisible);
         updateStateForFlag(FLAG_IME_VISIBLE, isImeVisible);
         updateStateForFlag(FLAG_BACK_DISMISS_IME, isBackDismissIme);
+        if (mBackButton instanceof com.android.internal.policy.RrNavButton art) {
+            art.useOriginalArtwork(isBackDismissIme);
+        }
         updateStateForFlag(FLAG_A11Y_VISIBLE, a11yVisible);
         updateStateForFlag(FLAG_DISABLE_HOME, isHomeDisabled);
         updateStateForFlag(FLAG_DISABLE_RECENTS, isRecentsDisabled);
